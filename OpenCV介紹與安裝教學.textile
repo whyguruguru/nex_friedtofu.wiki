@@ -1,0 +1,59 @@
+OpenCV介紹與安裝教學********************************
+•有時候我們會想要將拍下來的圖片做一些處理，如簡單的縮放、翻轉、顏色修改，甚至是加入一些特效，如馬賽克，或是做人臉識別、微笑識別、車牌識別、行人偵測等等等許多相關的需求
+•介紹一下這個好用方便的開發API－OpenCV  
+
+OpenCV介紹 
+
+ 
+•OpenCV全名是Open Source Computer Vision Library，是一個影像處理函式庫，由Intel發起並參與開發，以BSD授權條款發行，可在商業和研究領域中免費使用，目前是非營利的基金組織OpenCV.org在維護
+1.OpenCV 1.0版於2006年釋出，以C語言作為開發主體，1. 當使用OpenCV函式庫時，程式設計師要自行注意記憶體管理，因此在開發大型程式時較不方便
+2.OpenCV 2.0在2009年10月釋出，該版本的主要以C++開發設計，使得記憶體管理方便許多，例如2.4.11就是2.0版，4代表小改版，可能是功能增強或提供新功能，11代表功能錯誤的排除，2.0有部分函式放在Nonfree模組內(像SURF)，如果商用有使用到此模組要注意專利問題，而這模組在3.0的時候移除了
+3.OpenCV 3.0於2015年6月釋出，有部分的模組變更，模組減少了contrib、dynamicuda、legacy、nonfree、gpu、ocl，增加了cuda、cudaarithm、cudacodec、cudafeatures2d等模組，此版GPU的平行處理是3.0的重點，取代了2.0的GPU模組
+•OpenCV（Open Source Computer Vision）是一個包含許多電腦視覺相關演算處理的開放原始碼Library，並且OpenCV可以在Android、ios上開發，支援的程式語言也有C/C++，Java，Python
+•電腦視覺這門領域主要研究如何讓機器「看」這個世界，了解這個世界能夠解讀影像的涵義與訊息
+•OpenCV在影像處理方面應用廣泛，可以讀取儲存圖片、視訊、矩陣運算、統計、影像處理等，可用在物體追蹤、人臉辨識、傅立葉轉換、紋理分析、動態視訊的影像處理等
+•學習電腦視覺會需要其他領域的知識，如：影像處理、機器學習、資訊檢索、模式識別、統計學、線性代數等許多領域的知識
+•另外在電腦視覺的領域中包含以下幾項分支：
+1.場景重建
+場景重建（Scene Reconstruction）：試著透過多張場景畫面或影片片段來重建目標的場景，場景重建主要是針對建立三維空間場景為主（立體場景）
+2.事件監測
+事件偵測（Detection）：針對目標物是否在畫面中做偵測，並回應告知
+3.目標跟蹤
+目標追蹤（ Tracking）：偵測影片中的目標移動物並追蹤此物體目標
+4.目標識別
+識別（Recognition）：從影像中透過影像的處理與擷取影像特徵，做統計分析識別出目標物體
+5.機器學習
+6.索引建立
+7.圖像恢復
+影像恢復（Image restoration）：把一些不清晰的影像或模糊影像試著還原成原圖或是使影像清晰
+•OpenCV提供簡單的GUI介面，像將影像顯示在螢幕上，在視窗上加上滑動桿和偵測滑鼠和鍵盤輸入，方便我們驗證或呈現結果。但因為OpenCV當初設計的時候著重在演算法的處理，所以關於系統硬體的支援，和介面元件的完整度都不高，所以假使想要開發完整的C/C++應用程式，還是需要像Qt、wxWidets之類的應用程式框架
+•OpenCV提供的函式方便我們推演更進階的影像處理演算法，就好像MATLAB的功用，但是執行速度比MATLAB快上許多，通常也比我們自己用C/C++寫的函式還快，而除了C/C++之外，OpenCV也提供其他語言的支援，像Java或Python等，詳細還請閱讀官方說明文件
+ 
+OpenCV下載與設定
+1、進入OpenCV官網，選擇下載檔案。
+
+
+2、課程用筆電運作系統是微軟，因此選擇OpenCV for Windows，實際因個人的需求而異。
+
+下載
+
+3、在C槽增加資料夾opencv，將剛剛下載的檔案解壓縮後放置於此處，位置可隨意放置，但環境變數設定要依檔案位置而變。
+4、設定PATH (控制台->系統->進階系統設定->環境變數->編輯)，在最後面增加以下兩項，如果opencv位置不同要更改:
+•C:\opencv\build;
+•C:\opencv\build\x86\vc10\bin;
+5、我們的編譯器是visual studio 2014，對需要用到OpenCV的專案，點選：專案->屬性->VC++目錄 include目錄，添加以下兩項：
+•C:\opencv\build\include;
+•C:\opencv\build\include\opencv;
+在程式庫目錄添加：
+•C:\opencv\build\x86\vc10\lib;
+6、點選 專案->屬性->連結器->輸入 其他相依性，在裡面輸入會用到的*.lib檔，以下是比較常用的：
+•opencv_core2413d.lib
+•opencv_calib3d2413d.lib
+•opencv_contrib2413d.lib
+•opencv_features2d2413d.lib
+•opencv_highgui2413d.lib
+•opencv_imgproc2413d.lib
+•opencv_objdetect2413d.lib
+之後可依需求在C:\opencv\build\x86\vc10\lib，查看缺少那些.lib檔再加入。
+7、如果我們要編譯release版，重複進行步驟5和6，此時加入的lib檔少字符d，也就是像：opencv_core2411d.lib改成opencv_core2411.lib，其他*.lib檔依此類推。
+
